@@ -1,0 +1,312 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #0c0c0c;
+    color: #d4af37;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('https://images.unsplash.com/photo-1539650116574-75c0c6d73f8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+}
+
+#game-container {
+    width: 100%;
+    max-width: 900px;
+    height: 600px;
+    background: rgba(26, 26, 46, 0.9);
+    border: 3px solid #d4af37;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: opacity 0.5s ease;
+}
+
+#start-screen {
+    background: rgba(0, 0, 0, 0.7);
+    text-align: center;
+    z-index: 10;
+}
+
+#game-screen {
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+#end-screen {
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 5px #000;
+    color: #d4af37;
+    font-family: 'Papyrus', fantasy;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px #000;
+    color: #d4af37;
+    font-family: 'Papyrus', fantasy;
+}
+
+p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    max-width: 80%;
+    text-align: center;
+    line-height: 1.6;
+    text-shadow: 1px 1px 2px #000;
+}
+
+button {
+    background: #d4af37;
+    color: #0c0c0c;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #f1c40f;
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+}
+
+#pyramid {
+    width: 300px;
+    height: 200px;
+    background: linear-gradient(to bottom, #b8860b, #8b6914);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    position: relative;
+    margin: 20px auto;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+}
+
+#gate {
+    width: 80px;
+    height: 100px;
+    background: #5d4037;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 3px solid #3e2723;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #d4af37;
+    font-size: 2.5rem;
+    font-family: 'Segoe UI Symbol', sans-serif;
+}
+
+#hieroglyphics {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.glyph {
+    width: 60px;
+    height: 60px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 2px solid #d4af37;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-family: 'Segoe UI Symbol', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.glyph:hover {
+    background: rgba(212, 175, 55, 0.3);
+    transform: scale(1.1);
+}
+
+#password-input {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.password-char {
+    width: 40px;
+    height: 50px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 2px solid #d4af37;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    font-family: 'Segoe UI Symbol', sans-serif;
+}
+
+#controls {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#hint-box {
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #d4af37;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 20px 0;
+    max-width: 80%;
+}
+
+#level-indicator {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px 15px;
+    border-radius: 5px;
+    border: 1px solid #d4af37;
+}
+
+#sand {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(to bottom, #c2b280, #a68c5c);
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
+
+.correct {
+    background: rgba(76, 175, 80, 0.3);
+    border-color: #4caf50;
+}
+
+.incorrect {
+    background: rgba(244, 67, 54, 0.3);
+    border-color: #f44336;
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+#music-control {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #d4af37;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: #d4af37;
+    z-index: 20;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    #game-container {
+        height: 100vh;
+        max-width: 100%;
+        border-radius: 0;
+        border: none;
+    }
+    
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    #pyramid {
+        width: 200px;
+        height: 130px;
+    }
+    
+    #gate {
+        width: 50px;
+        height: 70px;
+        font-size: 1.5rem;
+    }
+    
+    .glyph {
+        width: 45px;
+        height: 45px;
+        font-size: 1.5rem;
+    }
+    
+    .password-char {
+        width: 30px;
+        height: 40px;
+        font-size: 1.3rem;
+    }
+    
+    #controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    button {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+}
